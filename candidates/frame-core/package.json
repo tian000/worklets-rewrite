@@ -16,7 +16,8 @@
     "android",
     "RNWorklets.podspec",
     "react-native.config.js",
-    "plugin.js"
+    "plugin.js",
+    "mock.js"
   ],
   "codegenConfig": {
     "name": "rnworklets",

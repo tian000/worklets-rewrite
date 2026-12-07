@@ -34,16 +34,6 @@ You don't have to adopt the code to get value from it. The [design principles](d
 - *Why:* lifecycle state spread over independent flags lets a `schedule()` that passed its check race a `teardown()`, starting a thread nobody will stop and leaking the runtime. These are interleavings of individually correct steps, not data races, so TSan and the suites miss them. TLC finds them in seconds.
 - *Enforced by:* the 7 TLA+ models in [`specs/`](specs/README.md), checked by `specs/check.sh`, and a transition-table test for each C++ machine.
 
-## What we'd like to discuss upstream
-
-These are listed from cheapest to adopt to most ambitious. Each one stands on its own.
-
-1. **Regression gates for failures the suites can't see.** The upstream suites check one behaviour at a time in a quiet app. Real apps deliver native events while another thread is inside a synchronous call, ship around 1,500 worklets, and re-send the same captured worklet graph on every render. [`docs/GATES.md`](docs/GATES.md) has 15 implementation-agnostic gates (7 desktop, 8 device), one per failure class. The original gates were each checked against a deliberately broken implementation that reintroduces its bug.
-2. **The design principles**, above and in [`docs/PRINCIPLES.md`](docs/PRINCIPLES.md), each with the failure it prevents and the check that enforces it.
-3. **Model-checked concurrency protocols.** [`specs/`](specs/README.md) has 7 TLA+ models: runtime lifecycle, runtime ownership, release queue, async calls, shareable hosts and the UI run loop. TLC checks them in seconds, with coverage enforced so no invariant holds vacuously.
-4. **Targeted changes.** Five of the principles above (native serialization, materialize once, compile once, guarded runtime, one-way references) are local changes that can be adopted one at a time. Details are in [`candidates/frame-core/NOTES.md`](candidates/frame-core/NOTES.md).
-5. **The full implementation**, [`frame-core`](candidates/frame-core/README.md): a C++20 core built on these principles, with every state machine mirroring its spec 1:1.
-
 ## Results
 
 All comparisons are against the published `react-native-worklets@0.14.0` with `react-native-reanimated@4.8.0` on React Native 0.88.1. Benchmarks and gates use Release builds and the protocol in [`docs/PROTOCOL.md`](docs/PROTOCOL.md): the first launch after a build is discarded and numbers are medians over several launches. Raw records are in [`candidates/frame-core/results/`](candidates/frame-core/results/).
@@ -92,12 +82,11 @@ Under ThreadSanitizer the desktop gates pass with 0 reports, and the desktop wor
 - **Bundle Mode** is out of scope; the baseline skips its tests too.
 - **Four newer device gates** (`code-cache-after-gc`, `external-memory-pressure`, `large-data-tick-churn`, `warm-cache-and-roundtrip`) haven't been recorded for `frame-core` yet.
 - **Physical-device numbers come from one Android phone.** iOS was measured on the simulator only: the suites, plus a Debug benchmark smoke run.
-- **Emulator CPU and timing vary up to 3× between launches,** so the emulator gate numbers above are medians and the CPU rules are deliberately wide. The physical device decides.
 - **One async case doesn't improve on the emulator:** `async/noop` is within noise (+3.7%). On the physical device it is 6.8× faster.
 
 ## Why a clean-room rewrite?
 
-Upstream is MIT-licensed, so this wasn't a legal requirement. It was a methodological one. We wanted to know whether the **public interface alone** (the JS exports, the Babel plugin's output, the runtime globals and `StableApi.h`) is enough to build a compatible Worklets. It is. We also wanted a design that started from the failure modes rather than from the existing code. So no upstream implementation was read or copied. The interface was taken from the published types and observed black-box, and upstream's tests are used, with attribution, as the compatibility oracle. `npm run check:clean-room` enforces this mechanically.
+We wanted to know whether the **public interface alone** (the JS exports, the Babel plugin's output, the runtime globals and `StableApi.h`) is enough to build a compatible Worklets. We also wanted a design that started from the failure modes rather than from the existing code. So no upstream implementation was read or copied. The interface was taken from the published types and observed black-box, and upstream's tests are used, with attribution, as the compatibility oracle. `npm run check:clean-room` enforces this mechanically.
 
 That also makes the comparison fair. Both implementations run the same suites, gates and benchmarks under the same harness.
 

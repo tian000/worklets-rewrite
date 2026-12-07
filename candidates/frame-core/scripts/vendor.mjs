@@ -34,7 +34,7 @@ const skipBuild = (src) => {
   return base !== '.cxx' && base !== 'build' && base !== 'node_modules' && base !== '.DS_Store';
 };
 
-for (const entry of ['src', 'js', 'Common', 'apple', 'android', 'RNWorklets.podspec']) {
+for (const entry of ['src', 'js', 'Common', 'apple', 'android', 'RNWorklets.podspec', 'mock.js']) {
   const src = path.join(PKG_DIR, entry);
   if (existsSync(src)) {
     cpSync(src, path.join(outDir, entry), { recursive: true, filter: skipBuild });
@@ -74,7 +74,7 @@ if (versionOverride) pkg.version = versionOverride;
 delete pkg.scripts;
 delete pkg.private;
 pkg.types = 'types/index.d.ts';
-pkg.files = ['src', 'js', 'types', 'Common', 'apple', 'android', 'babel-plugin', 'RNWorklets.podspec', 'plugin.js'];
+pkg.files = ['src', 'js', 'types', 'Common', 'apple', 'android', 'babel-plugin', 'RNWorklets.podspec', 'plugin.js', 'mock.js'];
 writeFileSync(path.join(outDir, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
 
 console.log(`[vendor] packaged react-native-worklets@${pkg.version} → ${outDir}`);
