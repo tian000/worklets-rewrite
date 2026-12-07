@@ -1,0 +1,4 @@
+[submodule "third_party/reanimated"]
+	path = third_party/reanimated
+	url = https://github.com/software-mansion/react-native-reanimated.git
+	shallow = true

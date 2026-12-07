@@ -1,0 +1,3 @@
+import { type Synchronizable, type SynchronizableRef } from './types';
+export declare function installSynchronizableUnpacker(): void;
+export type SynchronizableUnpacker = <TValue>(synchronizableRef: SynchronizableRef<TValue>, isFixed: boolean) => Synchronizable<TValue>;

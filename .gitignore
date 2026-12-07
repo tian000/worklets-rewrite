@@ -1,0 +1,25 @@
+node_modules/
+results/*
+!results/README.md
+native/**/target/
+.DS_Store
+
+# native build outputs
+**/ios/Pods/
+**/ios/build/
+**/android/build/
+**/android/app/build/
+**/android/.gradle/
+**/.cxx/
+DerivedData/
+host-jsi/build*/
+*.xcuserstate
+.claude/
+native/**/build/
+
+# TLA+ tools jar (downloaded by specs/check.sh)
+specs/.tools/
+specs/**/*_TTrace_*
+
+# local agent task logs
+.pi/

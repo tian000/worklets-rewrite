@@ -1,0 +1,37 @@
+import { Blob } from './Blob';
+import { EventTargetLite } from './events';
+export declare class WebSocket extends EventTargetLite {
+    static readonly CONNECTING = 0;
+    static readonly OPEN = 1;
+    static readonly CLOSING = 2;
+    static readonly CLOSED = 3;
+    readonly CONNECTING = 0;
+    readonly OPEN = 1;
+    readonly CLOSING = 2;
+    readonly CLOSED = 3;
+    readonly url: string;
+    private readonly origin;
+    private requestedProtocols;
+    private settled;
+    get onopen(): import("./events").NetworkingEventListener | null;
+    set onopen(value: import("./events").NetworkingEventListener | null);
+    get onmessage(): import("./events").NetworkingEventListener | null;
+    set onmessage(value: import("./events").NetworkingEventListener | null);
+    get onerror(): import("./events").NetworkingEventListener | null;
+    set onerror(value: import("./events").NetworkingEventListener | null);
+    get onclose(): import("./events").NetworkingEventListener | null;
+    set onclose(value: import("./events").NetworkingEventListener | null);
+    readyState: number;
+    protocol: string;
+    extensions: string;
+    bufferedAmount: number;
+    private socketId;
+    private binaryTypeValue;
+    get binaryType(): 'arraybuffer' | 'blob';
+    set binaryType(value: 'arraybuffer' | 'blob');
+    constructor(url: string, protocols?: string | string[]);
+    send(data: string | ArrayBuffer | ArrayBufferView | Blob): void;
+    close(code?: number, reason?: string): void;
+    private failConnection;
+    private handleEvent;
+}

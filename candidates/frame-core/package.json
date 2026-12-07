@@ -1,0 +1,42 @@
+{
+  "name": "react-native-worklets",
+  "version": "0.14.0-frame-core.0",
+  "private": true,
+  "description": "Clean-room C++ rewrite of react-native-worklets 0.14: explicit state machines, guarded runtime ownership, immutable frame encoding, per-runtime weak materialization cache, and eager prepared worklet compilation.",
+  "license": "MIT",
+  "main": "src/index.ts",
+  "react-native": "src/index.ts",
+  "source": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src",
+    "js",
+    "Common",
+    "apple",
+    "android",
+    "RNWorklets.podspec",
+    "react-native.config.js",
+    "plugin.js"
+  ],
+  "codegenConfig": {
+    "name": "rnworklets",
+    "type": "modules",
+    "jsSrcsDir": "js",
+    "ios": {
+      "modulesProvider": {
+        "WorkletsModule": "RNWorkletsModule"
+      }
+    },
+    "android": {
+      "javaPackageName": "com.bench.worklets"
+    }
+  },
+  "scripts": {
+    "check-surface": "node ../../packages/worklets-api/scripts/check-surface.ts src/index.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run typecheck && npm run check-surface"
+  },
+  "peerDependencies": {
+    "react-native": "0.87 - 0.89"
+  }
+}

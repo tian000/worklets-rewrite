@@ -1,0 +1,821 @@
+{
+  "package": "react-native-worklets",
+  "version": "0.14.0",
+  "generatedBy": "packages/worklets-api/scripts/generate-surface.ts",
+  "counts": {
+    "total": 92,
+    "values": 69,
+    "typeOnly": 23
+  },
+  "exports": [
+    {
+      "name": "abortWorkletRuntime",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimes.d.ts",
+      "typeText": "(runtimeId: number) => boolean"
+    },
+    {
+      "name": "callMicrotasks",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "deprecated.d.ts",
+      "typeText": "() => void"
+    },
+    {
+      "name": "createSerializable",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TValue>(value: TValue) => import(\"./memory/types\").SerializableRef<TValue>"
+    },
+    {
+      "name": "createSerializableArray",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TValue extends unknown[]>(value: TValue) => import(\"./memory/types\").SerializableRef<TValue>"
+    },
+    {
+      "name": "createSerializableArrayBuffer",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "(value: ArrayBuffer) => import(\"./memory/types\").SerializableRef<ArrayBuffer>"
+    },
+    {
+      "name": "createSerializableArrayBufferView",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TValue extends ArrayBufferView>(value: TValue) => import(\"./memory/types\").SerializableRef<TValue>"
+    },
+    {
+      "name": "createSerializableBigInt",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "(value: bigint) => import(\"./memory/types\").SerializableRef<bigint>"
+    },
+    {
+      "name": "createSerializableBoolean",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "(value: boolean) => import(\"./memory/types\").SerializableRef<boolean>"
+    },
+    {
+      "name": "createSerializableError",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TValue extends Error>(value: TValue) => import(\"./memory/types\").SerializableRef<TValue>"
+    },
+    {
+      "name": "createSerializableHostObject",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TValue extends object>(value: TValue) => import(\"./memory/types\").SerializableRef<TValue>"
+    },
+    {
+      "name": "createSerializableMap",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TKey, TValue>(value: Map<TKey, TValue>) => import(\"./memory/types\").SerializableRef<Map<TKey, TValue>>"
+    },
+    {
+      "name": "createSerializableNull",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "(value: null) => import(\"./memory/types\").SerializableRef<null>"
+    },
+    {
+      "name": "createSerializableNumber",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "(value: number) => import(\"./memory/types\").SerializableRef<number>"
+    },
+    {
+      "name": "createSerializableObject",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TValue extends object>(value: TValue) => import(\"./memory/types\").SerializableRef<TValue>"
+    },
+    {
+      "name": "createSerializableRegExp",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "(value: RegExp) => import(\"./memory/types\").SerializableRef<RegExp>"
+    },
+    {
+      "name": "createSerializableRemoteFunction",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TValue extends (...args: never[]) => unknown>(value: TValue) => import(\"./memory/types\").SerializableRef<TValue>"
+    },
+    {
+      "name": "createSerializableSet",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TValue>(value: Set<TValue>) => import(\"./memory/types\").SerializableRef<Set<TValue>>"
+    },
+    {
+      "name": "createSerializableString",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "(value: string) => import(\"./memory/types\").SerializableRef<string>"
+    },
+    {
+      "name": "createSerializableUndefined",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "(value: undefined) => import(\"./memory/types\").SerializableRef<undefined>"
+    },
+    {
+      "name": "createSerializableWorklet",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TValue extends (...args: never[]) => unknown>(value: TValue) => import(\"./memory/types\").SerializableRef<TValue>"
+    },
+    {
+      "name": "createShareable",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/shareable.d.ts",
+      "typeText": "<TValue = unknown, THostDecorated = unknown, TGuestDecorated = unknown>(_hostRuntimeId: number, _initial: TValue, _config?: import(\"./memory/types\").ShareableConfig<TValue, THostDecorated, TGuestDecorated> | undefined) => import(\"./memory/types\").Shareable<TValue, THostDecorated, TGuestDecorated>"
+    },
+    {
+      "name": "createSynchronizable",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/synchronizable.d.ts",
+      "typeText": "{ <TValue extends number | boolean>(initialValue: TValue, config: import(\"./memory/types\").SynchronizableConfig & { fixedType: true; }): import(\"./memory/types\").FixedSynchronizable<TValue extends boolean ? boolean : number>; <TValue extends number | boolean>(initialValue: TValue, config: import(\"./memory/types\").SynchronizableConfig): import(\"./memory/types\").Synchronizable<TValue> | import(\"./memory/types\").FixedSynchronizable<TValue>; <TValue = unknown>(initialValue: TValue, config?: import(\"./memory/types\").SynchronizableConfig | undefined): import(\"./memory/types\").Synchronizable<TValue>; }"
+    },
+    {
+      "name": "createWorkletRuntime",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimes.d.ts",
+      "typeText": "{ (config?: import(\"./types\").WorkletRuntimeConfig | undefined): import(\"./types\").WorkletRuntime; (name?: string | undefined, initializer?: (() => void) | undefined): import(\"./types\").WorkletRuntime; }"
+    },
+    {
+      "name": "executeOnUIRuntimeSync",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "threads.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(worklet: (...args: Args) => ReturnValue) => (...args: Args) => ReturnValue"
+    },
+    {
+      "name": "FixedSynchronizable",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 1,
+        "max": 1
+      }
+    },
+    {
+      "name": "getCurrentThreadId",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "threads.d.ts",
+      "typeText": "() => string"
+    },
+    {
+      "name": "getDynamicFeatureFlag",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "featureFlags/featureFlags.d.ts",
+      "typeText": "(_name: \"EXAMPLE_DYNAMIC_FLAG\") => boolean"
+    },
+    {
+      "name": "getRuntimeKind",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimeKind.d.ts",
+      "typeText": "() => import(\"./runtimeKind\").RuntimeKind"
+    },
+    {
+      "name": "getSerializableMapping",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializableMapping.d.ts",
+      "typeText": "(_value: object) => import(\"./memory/types\").SerializableRef | undefined"
+    },
+    {
+      "name": "getStaticFeatureFlag",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "featureFlags/featureFlags.d.ts",
+      "typeText": "(_name: \"RUNTIME_TEST_FLAG\" | \"IOS_DYNAMIC_FRAMERATE_ENABLED\" | \"ENABLE_CROSS_RUNTIME_STACK_TRACES\") => boolean"
+    },
+    {
+      "name": "getUIRuntimeHolder",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimes.d.ts",
+      "typeText": "() => object"
+    },
+    {
+      "name": "getUISchedulerHolder",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimes.d.ts",
+      "typeText": "() => object"
+    },
+    {
+      "name": "hasSerializableMapping",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializableMapping.d.ts",
+      "typeText": "(_value: object) => boolean"
+    },
+    {
+      "name": "isBundleModeEnabled",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "debug/bundleMode.d.ts",
+      "typeText": "() => boolean"
+    },
+    {
+      "name": "isRNRuntime",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimeKind.d.ts",
+      "typeText": "() => boolean"
+    },
+    {
+      "name": "isSerializableRef",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TValue = unknown>(_value: unknown) => _value is import(\"./memory/types\").SerializableRef<TValue>"
+    },
+    {
+      "name": "isShareable",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/isShareable.d.ts",
+      "typeText": "<TValue = unknown, THostDecorated = unknown, TGuestDecorated = unknown>(value: unknown) => value is import(\"./memory/types\").Shareable<TValue, THostDecorated, TGuestDecorated>"
+    },
+    {
+      "name": "isShareableRef",
+      "value": true,
+      "type": false,
+      "declaration": "VariableDeclaration",
+      "declaredIn": "deprecated.d.ts",
+      "typeText": "<TValue = unknown>(_value: unknown) => _value is import(\"./memory/types\").SerializableRef<TValue>"
+    },
+    {
+      "name": "isSynchronizable",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/isSynchronizable.d.ts",
+      "typeText": "<TValue>(value: unknown) => value is import(\"./memory/types\").Synchronizable<TValue>"
+    },
+    {
+      "name": "isUIRuntime",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimeKind.d.ts",
+      "typeText": "() => boolean"
+    },
+    {
+      "name": "isWorkerRuntime",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimeKind.d.ts",
+      "typeText": "() => boolean"
+    },
+    {
+      "name": "isWorkletFunction",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "workletFunction.d.ts",
+      "typeText": "<Args extends unknown[] = unknown[], ReturnValue = unknown>(value: unknown) => value is import(\"./types\").WorkletFunction<Args, ReturnValue>"
+    },
+    {
+      "name": "isWorkletRuntime",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimeKind.d.ts",
+      "typeText": "() => boolean"
+    },
+    {
+      "name": "IWorkletsModule",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "WorkletsModule/workletsModuleProxy.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "makeShareable",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TValue>(value: TValue) => TValue"
+    },
+    {
+      "name": "MakeShareableClone",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "deprecated.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "makeShareableCloneOnUIRecursive",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TValue>(value: TValue) => import(\"./memory/types\").FlatSerializableRef<TValue>"
+    },
+    {
+      "name": "makeShareableCloneRecursive",
+      "value": true,
+      "type": false,
+      "declaration": "VariableDeclaration",
+      "declaredIn": "deprecated.d.ts",
+      "typeText": "import(\"./deprecated\").MakeShareableClone"
+    },
+    {
+      "name": "registerCustomSerializable",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializable.d.ts",
+      "typeText": "<TValue extends object, TPacked extends object>(_registrationData: import(\"./memory/types\").RegistrationData<TValue, TPacked>) => void"
+    },
+    {
+      "name": "RegistrationData",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 1,
+        "max": 2
+      }
+    },
+    {
+      "name": "removeSerializableMapping",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializableMapping.d.ts",
+      "typeText": "(_value: object) => void"
+    },
+    {
+      "name": "runOnJS",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "threads.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(fun: (...args: Args) => ReturnValue) => (...args: Args) => void"
+    },
+    {
+      "name": "runOnRNSync",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "threads.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(fun: (...args: Args) => ReturnValue, ...args: Args) => ReturnValue"
+    },
+    {
+      "name": "runOnRuntime",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimes.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(workletRuntime: import(\"./types\").WorkletRuntime, worklet: (...args: Args) => ReturnValue) => import(\"./types\").WorkletFunction<Args, ReturnValue>"
+    },
+    {
+      "name": "runOnRuntimeAsync",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimes.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(workletRuntime: import(\"./types\").WorkletRuntime, worklet: (...args: Args) => ReturnValue, ...args: Args) => Promise<ReturnValue>"
+    },
+    {
+      "name": "runOnRuntimeAsyncWithId",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimes.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(runtimeId: number, worklet: (...args: Args) => ReturnValue, ...args: Args) => Promise<ReturnValue>"
+    },
+    {
+      "name": "runOnRuntimeSync",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimes.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(workletRuntime: import(\"./types\").WorkletRuntime, worklet: (...args: Args) => ReturnValue, ...args: Args) => ReturnValue"
+    },
+    {
+      "name": "runOnRuntimeSyncWithId",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimes.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(runtimeId: number, worklet: (...args: Args) => ReturnValue, ...args: Args) => ReturnValue"
+    },
+    {
+      "name": "runOnUI",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "threads.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(worklet: (...args: Args) => ReturnValue) => (...args: Args) => void"
+    },
+    {
+      "name": "runOnUIAsync",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "threads.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(worklet: (...args: Args) => ReturnValue, ...args: Args) => Promise<ReturnValue>"
+    },
+    {
+      "name": "runOnUISync",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "threads.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(worklet: (...args: Args) => ReturnValue, ...args: Args) => ReturnValue"
+    },
+    {
+      "name": "RuntimeKind",
+      "value": true,
+      "type": true,
+      "declaration": "EnumDeclaration",
+      "declaredIn": "runtimeKind.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 0
+      },
+      "typeText": "typeof import(\"./runtimeKind\").RuntimeKind"
+    },
+    {
+      "name": "scheduleOnRN",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "threads.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(fun: (...args: Args) => ReturnValue, ...args: Args) => void"
+    },
+    {
+      "name": "scheduleOnRuntime",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimes.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(workletRuntime: import(\"./types\").WorkletRuntime, worklet: (...args: Args) => ReturnValue, ...args: Args) => void"
+    },
+    {
+      "name": "scheduleOnRuntimeWithId",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "runtimes.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(runtimeId: number, worklet: (...args: Args) => ReturnValue, ...args: Args) => void"
+    },
+    {
+      "name": "scheduleOnUI",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "threads.d.ts",
+      "typeText": "<Args extends unknown[], ReturnValue>(worklet: (...args: Args) => ReturnValue, ...args: Args) => void"
+    },
+    {
+      "name": "serializableMappingCache",
+      "value": true,
+      "type": false,
+      "declaration": "VariableDeclaration",
+      "declaredIn": "deprecated.d.ts",
+      "typeText": "{ set(serializable: object, serializableRef?: import(\"./memory/types\").SerializableRef | undefined): void; get(serializable: object): symbol | object | import(\"./memory/types\").SerializableRef | WeakRef<import(\"./memory/types\").SerializableRef> | undefined; delete(serializable: object): boolean; }"
+    },
+    {
+      "name": "SerializableRef",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 1
+      }
+    },
+    {
+      "name": "setDynamicFeatureFlag",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "featureFlags/featureFlags.d.ts",
+      "typeText": "(_name: \"EXAMPLE_DYNAMIC_FLAG\", _value: boolean) => void"
+    },
+    {
+      "name": "setSerializableMapping",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "memory/serializableMapping.d.ts",
+      "typeText": "(_value: object, _mapping: unknown) => void"
+    },
+    {
+      "name": "Shareable",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 3
+      }
+    },
+    {
+      "name": "ShareableConfig",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 3,
+        "max": 3
+      }
+    },
+    {
+      "name": "ShareableGuest",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 2
+      }
+    },
+    {
+      "name": "ShareableGuestDecorator",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 2
+      }
+    },
+    {
+      "name": "ShareableGuestMeta",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "ShareableGuestProps",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 1
+      }
+    },
+    {
+      "name": "ShareableHost",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 2
+      }
+    },
+    {
+      "name": "ShareableHostDecorator",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 2
+      }
+    },
+    {
+      "name": "ShareableHostMeta",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "ShareableHostProps",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 1
+      }
+    },
+    {
+      "name": "shareableMappingCache",
+      "value": true,
+      "type": false,
+      "declaration": "VariableDeclaration",
+      "declaredIn": "deprecated.d.ts",
+      "typeText": "{ set(serializable: object, serializableRef?: import(\"./memory/types\").SerializableRef | undefined): void; get(serializable: object): symbol | object | import(\"./memory/types\").SerializableRef | WeakRef<import(\"./memory/types\").SerializableRef> | undefined; delete(serializable: object): boolean; }"
+    },
+    {
+      "name": "ShareableRef",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "deprecated.d.ts",
+      "typeParameters": {
+        "required": 1,
+        "max": 1
+      }
+    },
+    {
+      "name": "Synchronizable",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 1
+      }
+    },
+    {
+      "name": "SynchronizableConfig",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "SynchronizableRef",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "memory/types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 1
+      }
+    },
+    {
+      "name": "toggleSlowAnimationsOnUIRuntime",
+      "value": true,
+      "type": false,
+      "declaration": "FunctionDeclaration",
+      "declaredIn": "debug/slowAnimations.d.ts",
+      "typeText": "() => boolean"
+    },
+    {
+      "name": "UIRuntimeId",
+      "value": true,
+      "type": false,
+      "declaration": "VariableDeclaration",
+      "declaredIn": "runtimes.d.ts",
+      "typeText": "import(\"./runtimeKind\").RuntimeKind.UI"
+    },
+    {
+      "name": "WorkletFunction",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 2
+      }
+    },
+    {
+      "name": "WorkletRuntime",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "WorkletsModule",
+      "value": true,
+      "type": false,
+      "declaration": "VariableDeclaration",
+      "declaredIn": "WorkletsModule/NativeWorklets.d.ts",
+      "typeText": "import(\"./WorkletsModule/workletsModuleProxy\").IWorkletsModule"
+    },
+    {
+      "name": "WorkletsModuleProxy",
+      "value": false,
+      "type": true,
+      "declaration": "InterfaceDeclaration",
+      "declaredIn": "WorkletsModule/workletsModuleProxy.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 0
+      }
+    },
+    {
+      "name": "WorkletStackDetails",
+      "value": false,
+      "type": true,
+      "declaration": "TypeAliasDeclaration",
+      "declaredIn": "types.d.ts",
+      "typeParameters": {
+        "required": 0,
+        "max": 0
+      }
+    }
+  ]
+}

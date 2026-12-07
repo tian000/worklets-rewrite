@@ -1,0 +1,255 @@
+{
+  "$comment": "Regression gates (docs/GATES.md). A candidate passes a gate when every launch passed the gate's absolute check AND every relative rule holds against the baseline: candidate median <op> factor * baseline median + slack. Desktop gates compare with the reference core; device gates with the published react-native-worklets on the same device. Emulator CPU and timing vary 3x between launches (host load): device CPU/time rules are wide and should be judged on medians of 3+ launches.",
+  "gates": {
+    "desktop/native-access-during-sync": {
+      "relative": []
+    },
+    "desktop/many-worklets": {
+      "relative": [
+        {
+          "metric": "mallocPerWorkletKb",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 4
+        },
+        {
+          "metric": "footprintPerWorkletKb",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 4
+        }
+      ]
+    },
+    "desktop/resend-shared-graph": {
+      "relative": [
+        {
+          "metric": "sharedToFreshBytes",
+          "op": "<=",
+          "factor": 3,
+          "slack": 0.1
+        }
+      ]
+    },
+    "desktop/long-session-retention": {
+      "relative": [
+        {
+          "metric": "uiLiveHeapBytesPerRoundSecondHalf",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 64
+        },
+        {
+          "metric": "mallocKbPerRoundSecondHalf",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 0.5
+        }
+      ]
+    },
+    "desktop/code-cache-after-gc": {
+      "relative": [
+        {
+          "metric": "remountToColdBytes",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 0.1
+        },
+        {
+          "metric": "remountMsPerWorklet",
+          "op": "<=",
+          "factor": 2,
+          "slack": 0.01
+        }
+      ]
+    },
+    "desktop/external-memory-pressure": {
+      "relative": [
+        {
+          "metric": "endMallocDeltaKb",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 4096
+        },
+        {
+          "metric": "peakMallocDeltaKb",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 4096
+        }
+      ]
+    },
+    "desktop/large-data-tick-churn": {
+      "relative": [
+        {
+          "metric": "msPerTick",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 0.5
+        },
+        {
+          "metric": "targetBytesPerTick",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 8192
+        }
+      ]
+    },
+    "device/events-during-sync": {
+      "relative": []
+    },
+    "device/many-worklets": {
+      "relative": [
+        {
+          "metric": "perWorkletKb",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 8
+        }
+      ]
+    },
+    "device/mount-churn": {
+      "relative": [
+        {
+          "metric": "mountMsMedian",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 50
+        },
+        {
+          "metric": "uiThreadCpuMs",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 500
+        },
+        {
+          "metric": "jsThreadCpuMs",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 500
+        },
+        {
+          "metric": "nativeKbPerCycleLate",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 400
+        },
+        {
+          "metric": "nativeDeltaKb",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 8192
+        }
+      ]
+    },
+    "device/live-data": {
+      "relative": [
+        {
+          "metric": "fps",
+          "op": ">=",
+          "factor": 0.9,
+          "slack": 0
+        },
+        {
+          "metric": "uiThreadCpuMs",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 500
+        },
+        {
+          "metric": "jsThreadCpuMs",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 500
+        }
+      ]
+    },
+    "device/code-cache-after-gc": {
+      "relative": [
+        {
+          "metric": "remountToColdUiBytes",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 0.15
+        },
+        {
+          "metric": "remountMs",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 10
+        }
+      ]
+    },
+    "device/external-memory-pressure": {
+      "relative": [
+        {
+          "metric": "beforeGc.nativeDeltaKb",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 16384
+        },
+        {
+          "metric": "afterGc.nativeDeltaKb",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 8192
+        }
+      ]
+    },
+    "device/large-data-tick-churn": {
+      "relative": [
+        {
+          "metric": "fps",
+          "op": ">=",
+          "factor": 0.9,
+          "slack": 0
+        },
+        {
+          "metric": "p95FrameMs",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 8
+        },
+        {
+          "metric": "nativeDeltaKb",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 16384
+        },
+        {
+          "metric": "uiThreadCpuMs",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 500
+        },
+        {
+          "metric": "jsThreadCpuMs",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 500
+        }
+      ]
+    },
+    "device/warm-cache-and-roundtrip": {
+      "relative": [
+        {
+          "metric": "warmHitJsFnUs",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 0.5
+        },
+        {
+          "metric": "warmHitPlainUs",
+          "op": "<=",
+          "factor": 1.5,
+          "slack": 0.5
+        },
+        {
+          "metric": "roundTripUs",
+          "op": "<=",
+          "factor": 1.25,
+          "slack": 20
+        }
+      ]
+    }
+  }
+}

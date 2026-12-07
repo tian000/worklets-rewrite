@@ -1,0 +1,12 @@
+{
+  "$comment": "Upstream tests excluded from the compatibility gate. Each entry needs a reason: touches-internals | bundle-mode-only | fails-on-baseline | needs-app-integration. Match by suite and test name as reported by ReJest.",
+  "pin": "4.8.0",
+  "exclusions": [
+    {
+      "suite": "Headless cold start",
+      "test": "*",
+      "reason": "needs-app-integration",
+      "note": "Android headless JS service is not wired into device/app; suite is not registered."
+    }
+  ]
+}

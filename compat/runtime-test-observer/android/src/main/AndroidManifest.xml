@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <activity
+      android:name="com.benchapp.runtimetestobserver.HostPauseActivity"
+      android:theme="@android:style/Theme.Translucent.NoTitleBar"
+      android:exported="false" />
+  </application>
+</manifest>

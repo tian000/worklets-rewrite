@@ -1,0 +1,37 @@
+{
+  "name": "react-native-worklets",
+  "version": "0.14.0-skeleton.0",
+  "private": true,
+  "description": "Clean-room C++ candidate skeleton: drop-in package shape for react-native-worklets 0.14 (JS API stubs, StableApi 0.12.1 header, RNWorklets pod, :react-native-worklets Gradle project). Implementation is TODO.",
+  "license": "MIT",
+  "main": "src/index.ts",
+  "react-native": "src/index.ts",
+  "source": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src",
+    "Common",
+    "apple",
+    "android",
+    "RNWorklets.podspec",
+    "react-native.config.js",
+    "plugin.js"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate-stubs.mjs",
+    "check-surface": "node ../../packages/worklets-api/scripts/check-surface.ts src/index.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run typecheck && npm run check-surface"
+  },
+  "peerDependencies": {
+    "react-native": "0.87 - 0.89"
+  },
+  "codegenConfig": {
+    "name": "RNWorkletsSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.bench.worklets"
+    }
+  }
+}

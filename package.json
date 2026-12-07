@@ -1,0 +1,28 @@
+{
+  "name": "worklets-rewrite-bench",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Clean-room harness for benchmarking and conformance-testing rewrite ideas for Worklets/Reanimated-style cross-runtime execution.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node scripts/check-clean-room.mjs && node scripts/check-candidates.mjs && node --test 'conformance/**/*.test.ts' && npm test --workspaces --if-present && for d in candidates/*; do if [ -f \"$d/package.json\" ]; then (cd \"$d\" && npm test --if-present) || exit 1; fi; done",
+    "test:all": "for b in reference worker; do BACKEND=$b node --test 'conformance/**/*.test.ts' || exit 1; done",
+    "bench": "node --expose-gc src/cli/run.ts",
+    "compare": "node src/cli/compare.ts",
+    "check:clean-room": "node scripts/check-clean-room.mjs",
+    "check:candidates": "node scripts/check-candidates.mjs",
+    "submodules": "git submodule update --init --depth 1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ]
+}

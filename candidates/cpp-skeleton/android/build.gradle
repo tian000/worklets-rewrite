@@ -1,0 +1,53 @@
+// Gradle project `:react-native-worklets` (autolinked from package.json name).
+// react-native-reanimated needs: externalNativeBuild{Debug,Release} tasks, a
+// prefab package `react-native-worklets` exporting `worklets` (libworklets.so),
+// and headers containing worklets/Compat/StableApi.h.
+apply plugin: "com.android.library"
+apply plugin: "org.jetbrains.kotlin.android"
+
+android {
+  namespace "com.bench.worklets"
+  compileSdk rootProject.ext.compileSdkVersion
+  ndkVersion rootProject.ext.ndkVersion
+
+  defaultConfig {
+    minSdkVersion rootProject.ext.minSdkVersion
+    externalNativeBuild {
+      cmake {
+        arguments "-DANDROID_STL=c++_shared"
+        cppFlags "-std=c++20", "-fexceptions", "-frtti"
+      }
+    }
+  }
+
+  externalNativeBuild {
+    cmake {
+      path "CMakeLists.txt"
+    }
+  }
+
+  buildFeatures {
+    prefab true
+    prefabPublishing true
+  }
+
+  prefab {
+    worklets {
+      headers "${project.projectDir}/../Common/cpp"
+    }
+  }
+
+  packagingOptions {
+    excludes += [
+      "**/libc++_shared.so",
+      "**/libfbjni.so",
+      "**/libjsi.so",
+      "**/libreactnative.so",
+      "**/libhermesvm.so",
+    ]
+  }
+}
+
+dependencies {
+  implementation "com.facebook.react:react-android"
+}

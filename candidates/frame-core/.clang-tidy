@@ -1,0 +1,10 @@
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  clang-analyzer-*,
+  cppcoreguidelines-init-variables,
+  performance-*
+WarningsAsErrors: ''
+HeaderFilterRegex: 'candidates/frame-core/Common/cpp/.*'

@@ -1,0 +1,25 @@
+{
+  "name": "@bench/worklets-api",
+  "version": "0.14.0",
+  "private": true,
+  "description": "Public interface of react-native-worklets 0.14.0 (type declarations only) and the API-surface check candidates must pass.",
+  "type": "module",
+  "types": "types/index.d.ts",
+  "license": "MIT",
+  "scripts": {
+    "generate": "node scripts/generate-surface.ts",
+    "check": "node scripts/check-surface.ts",
+    "test": "node --test 'test/*.test.ts'"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts"
+    },
+    "./enums": {
+      "types": "./enums.d.ts",
+      "default": "./enums.js"
+    },
+    "./surface.json": "./surface.json",
+    "./types/*": "./types/*"
+  }
+}
